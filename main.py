@@ -23,9 +23,12 @@ JlRzgavcp0iXQ6XYjqjSvveL+5YwHdogZmL/aCLcukoThDTj2GlwZXiBiVl8i+pSz/ICzWFiVuzFCJn3
 
 
 def main() -> None:
+    data = base64.b64decode(IMAGE_B64)
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("embedded picture is not a PNG")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.png", "wb") as f:
-        f.write(base64.b64decode(IMAGE_B64))
+        f.write(data)
 
 
 if __name__ == "__main__":
